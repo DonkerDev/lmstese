@@ -1,0 +1,275 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Pixelify+Sans:wght@400..700&display=swap');
+
+:root {
+  /* Retro Theme Colors (Windows 95 / MS-DOS inspired) */
+  --bg-color: #008080; /* Teal background */
+  --bg-window: #c0c0c0; /* Gray window */
+  --bg-header: #000080; /* Blue header */
+  --text-primary: #000000;
+  --text-header: #ffffff;
+  --text-secondary: #000000;
+  --border-light: #ffffff;
+  --border-dark: #808080;
+  --border-darker: #000000;
+  
+  --primary: #000080;
+  --primary-hover: #1084d0;
+  --primary-light: #e0e7ff;
+  
+  --secondary: #008080;
+  --success: #008000;
+  --danger: #ff0000;
+  --warning: #ffff00;
+
+  --shadow-sm: inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px grey,inset 2px 2px #dfdfdf;
+  --shadow-inset: inset -1px -1px #fff,inset 1px 1px #0a0a0a,inset -2px -2px #dfdfdf,inset 2px 2px grey;
+  
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-full: 0;
+
+  --font-sans: 'Chakra Petch', 'Trebuchet MS', sans-serif;
+  --font-display: 'Pixelify Sans', monospace;
+}
+
+[data-theme="dark"] {
+  /* DOS specific dark retro */
+  --bg-color: #000000;
+  --bg-window: #000000;
+  --bg-header: #00aa00;
+  --text-primary: #00aa00;
+  --text-header: #000000;
+  --text-secondary: #00aa00;
+  --border-light: #00aa00;
+  --border-dark: #005500;
+  --border-darker: #00aa00;
+  
+  --primary: #00aa00;
+  --primary-hover: #00ff00;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.5;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+  image-rendering: pixelated;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+a:hover {
+  color: var(--primary-hover);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  background: var(--bg-window);
+}
+
+/* Base Utilities */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Layout Utilities */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin-left: 260px; /* Sidebar width */
+  transition: margin 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+  }
+}
+
+.page-container {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media(max-width: 768px) {
+  .page-container {
+    padding: 1rem;
+  }
+}
+
+/* Retro UI Elements */
+.card, .window {
+  background-color: var(--bg-window);
+  box-shadow: var(--shadow-sm);
+  padding: 1px;
+  margin-bottom: 1.5rem;
+}
+
+.window-header {
+  background-color: var(--bg-header);
+  color: var(--text-header);
+  padding: 0.25rem 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.window-body {
+  padding: 1.5rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  box-shadow: var(--shadow-sm);
+  background-color: var(--bg-window);
+  color: var(--text-primary);
+  border: none;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+
+.btn:active {
+  box-shadow: var(--shadow-inset);
+  padding: 0.5rem 0.9rem 0.3rem 1.1rem; /* Simulate press */
+}
+
+.btn-primary {
+  /* Same style but bold */
+  font-weight: bold;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+.form-input, .form-textarea, .form-select {
+  width: 100%;
+  padding: 0.5rem;
+  box-shadow: var(--shadow-inset);
+  background-color: #ffffff;
+  color: #000000;
+  border: none;
+  font-family: var(--font-sans);
+}
+
+[data-theme="dark"] .form-input, [data-theme="dark"] .form-textarea, [data-theme="dark"] .form-select {
+  background-color: #000000;
+  color: #00aa00;
+}
+
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+  outline: none;
+  background-color: #ffffff;
+}
+
+/* Status Badges */
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  box-shadow: var(--shadow-inset);
+  font-size: 0.75rem;
+  font-family: var(--font-display);
+  background-color: #fff;
+  color: #000;
+}
+
+.grid-cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .grid-cols-3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .grid-cols-3 { grid-template-columns: 1fr; }
+}
+
+/* Utility classes */
+.flex { display: flex; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: 0.5rem; }
+.gap-4 { gap: 1rem; }
+.mt-4 { margin-top: 1rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mt-8 { margin-top: 2rem; }
+.mb-8 { margin-bottom: 2rem; }
+.text-xs { font-size: 0.75rem; }
+.text-sm { font-size: 0.875rem; }
+.text-lg { font-size: 1.125rem; }
+.text-xl { font-size: 1.25rem; }
+.text-2xl { font-size: 1.5rem; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: bold; }
+.text-center { text-align: center; }
+.text-primary { color: var(--text-primary); }
+
+.retro-panel {
+  box-shadow: var(--shadow-inset);
+  padding: 1rem;
+  background: #fff;
+  color: #000;
+}
+
+[data-theme="dark"] .retro-panel {
+  background: #000;
+  color: #00aa00;
+}
+
+/* Spinner */
+.spinner {
+  border: 4px solid var(--border-dark);
+  border-top: 4px solid var(--bg-header);
+  width: 24px;
+  height: 24px;
+  -webkit-animation: spin 1s linear infinite;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
